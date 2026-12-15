@@ -1,0 +1,69 @@
+
+# Node dependencies
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+multimodal_env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Large datasets
+backend/datasets/
+backend/data/
+*.csv
+*.tsv
+*.parquet
+*.tar.gz
+*.npy
+*.zip
+
+# Trained models and model weights
+backend/models/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.bin
+*.ckpt
+
+# Cached ML artifacts
+*.joblib
+*.pkl
+*.pickle
+.cache/
+
+# Evaluation outputs
+results/
+evaluation_results/
+backend/evaluation_results/
+
+# Local backups
+recovery_backup/
+*.bak
+
+# Logs
+*.log
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

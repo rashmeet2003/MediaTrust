@@ -14,3 +14,14 @@ multimodal_env/
 *.tar.gz
 *.npy
 *.zip
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+
+# Local datasets and model files
+backend/data/
+backend/models/
+recovery_backup/
