@@ -230,6 +230,18 @@ class DatasetStore:
             except Exception:
                 pass
 
+    def get_training_samples(self) -> List[dict]:
+        self.load_if_needed()
+
+        return [
+        {
+            "text": record["text"],
+            "label": int(record["binary_label"])
+        }
+        for record in self.records
+        if record.get("norm_label") in {"FALSE_CLAIM", "TRUE_CLAIM"}
+    ]
+
     def find_similar_claim(self, query_text: str, threshold: float = DATASET_MATCH_THRESHOLD) -> Optional[dict]:
         self.load_if_needed()
         if not self.records or self.vectorizer is None or self.matrix is None or not query_text.strip():

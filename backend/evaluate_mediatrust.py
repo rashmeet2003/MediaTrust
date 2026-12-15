@@ -4,12 +4,19 @@ from pathlib import Path
 
 # Apne backend function ke hisaab se is import/call ko adjust karo:
 # Example: from ml_pipeline import analyze_media
-from ml_pipeline import analyze_media
-
+from ml_pipeline import analyze_clipping
 
 def call_pipeline(text: str = "", image_path: str | None = None) -> dict:
-    # Agar tumhara function (text, image_path) leta hai toh ye chalega:
-    return analyze_media(text=text, image_path=image_path)
+    image_bytes = Path(image_path).read_bytes() if image_path else None
+    filename = Path(image_path).name if image_path else None
+
+    result = analyze_clipping(
+        text=text,
+        image_bytes=image_bytes,
+        filename=filename
+    )
+
+    return result.dict()
 
 
 def main():
